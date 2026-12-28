@@ -1,7 +1,7 @@
-:root { --bleu:#3d96b9; --fonce:#3e758d; --or:#c5a059; }
+:root { --bleu:#3d96b9; --fonce:#3e758d; --or:#c5a059; color-scheme:light only; }
 * { box-sizing:border-box; }
 html { scroll-behavior:smooth; }
-body { margin:0; font-family:'IBM Plex Sans', Arial, sans-serif; }
+body { margin:0; font-family:'IBM Plex Sans', Arial, sans-serif; background:#fff; color:#000; }
 img { max-width:100%; }
 header { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; padding:8px 5%; background:#ddd; border-radius:0 0 16px 16px; }
 header > img { width:90px; }
