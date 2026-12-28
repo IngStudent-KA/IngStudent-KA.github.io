@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const partenaires = (await getCollection('partenaires')).sort((a,b) => a.data.ordre - b.data.ordre);
+---
+<Base>
+  <section class="hero soutien">
+    <h1>Soutenir<br>L’excellence,</h1>
+    <p>Soutenir le club robotique de l’INP-HB</p>
+    <a class="bouton" href="#formulaire">Télécharger notre dossier</a>
+  </section>
+  <section class="partenariat" id="formulaire">
+    <div class="marque"><img src="/images/logo.png" alt=""><p>Apprendre - Créer - Innover</p></div>
+    <form action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="TA_CLE">
+  <input type="hidden" name="subject" value="Demande de partenariat">
+  <input type="checkbox" name="botcheck" style="display:none">
+  <h2>Discuter d’un partenariat</h2>
+  <input name="entreprise" placeholder="Nom de l’entreprise" required>
+  <input type="email" name="email" placeholder="E-mail" required>
+  <input type="tel" name="telephone" placeholder="Contact (avec préfixe)">
+  <textarea name="message" rows="5" placeholder="Description" required></textarea>
+  <button type="submit">Soumettre</button>
+</form>
+  </section>
+  <section>
+    <h2>Nos Partenaires Actuels</h2>
+    <div class="logos">{partenaires.map(p => <img src={p.data.logo} alt={p.data.nom}>)}</div>
+  </section>
+</Base>

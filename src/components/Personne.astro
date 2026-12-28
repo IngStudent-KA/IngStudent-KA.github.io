@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+const { p } = Astro.props;
+const { nom, poste, photo, liens } = p.data;
+const { Content } = await render(p);
+const logo = p.collection === 'alumni' ? '/images/logo-or.png' : '/images/logo.png';
+const source = photo ?? logo;
+---
+<button class="personne" type="button">
+  <img src={source} alt="" class:list={{ defaut: !photo }}>
+  <span>{nom}<small>{poste}</small></span>
+</button>
+<dialog class="fiche">
+  <div class="portrait" style={`--photo: url("${source}")`}>
+  <img src={source} alt={nom}>
+</div>
+  <div>
+    <h3>{nom}</h3><p><strong>{poste}</strong></p>
+    <Content />
+    <p class="liens">{liens.map(l => <a class="bouton" href={l.url} target="_blank" rel="noopener">{l.titre}</a>)}</p>
+  </div>
+  <form method="dialog"><button aria-label="Fermer">✕</button></form>
+</dialog>

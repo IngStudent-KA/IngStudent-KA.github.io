@@ -1,0 +1,4 @@
+---
+const { titre, resume, image } = Astro.props.p.data;
+---
+<article class="carte projet"><img src={image} alt=""><h3>{titre}</h3><p>{resume}</p></article>

@@ -1,0 +1,84 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Projet from '../components/Projet.astro';
+import Personne from '../components/Personne.astro';
+import Base from '../layouts/Base.astro';
+const accueil = await getEntry('textes', 'accueil');
+const apropos = await getEntry('textes', 'apropos');
+const { Content } = await render(apropos!);
+const projets = (await getCollection('projets')).sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 3);
+const membres = (await getCollection('membres')).sort((a,b) => a.data.ordre - b.data.ordre);
+const alumni = (await getCollection('alumni')).sort((a,b) => a.data.ordre - b.data.ordre);
+const mois = await getEntry('textes', 'membre-du-mois');
+const { Content: TexteMois } = await render(mois!);
+---
+<Base>
+  <section class="hero" id="accueil">
+    <h1>L’INGENIERIE<br>EN ACTION</h1>
+    <p>Club robotique de l’INP-HB</p>
+    <a class="bouton contour" href="#projets">Voir nos projets</a>
+    <a class="bouton" href="/partenaires">Devenir Partenaire</a>
+  </section>
+  <div class="chiffres">
+    {accueil!.data.chiffres?.map(c => <p><strong>{c.valeur}</strong>{c.legende}</p>)}
+  </div>
+  <section id="apropos" class="apropos">
+    <div>
+      <h2>À Propos</h2>
+      <Content />
+      <blockquote>« {apropos!.data.citation} »<br>— {apropos!.data.auteur}</blockquote>
+    </div>
+    <div class="galerie">
+  {apropos!.data.photos?.map(p => (
+    <figure><img src={p.image} alt={p.legende}><figcaption>{p.legende}</figcaption></figure>
+  ))}
+</div>
+  </section>
+  <section>
+  {mois!.data.actif && (
+    <article class="carte" id="membre-mois" data-fin={mois!.data.fin} hidden>
+      <h2>Membre du mois</h2>
+<div class="mois">
+  <img src={mois!.data.photo} alt={mois!.data.auteur}>
+  <div>
+    <h3>{mois!.data.auteur}</h3>
+    <TexteMois />
+  </div>
+</div>
+    </article>
+  )}
+  <article class="carte" id="fil-linkedin">
+    <img class="linkedin" src="/images/linkedin.png" alt="LinkedIn">
+    <!-- colle ici le code du widget -->
+  </article>
+</section>
+
+<script>
+  const membre = document.querySelector<HTMLElement>('#membre-mois');
+  const fil = document.querySelector<HTMLElement>('#fil-linkedin');
+  if (membre && fil && new Date() <= new Date(membre.dataset.fin + 'T23:59:59')) {
+    membre.hidden = false;
+    fil.hidden = true;
+  }
+</script>
+  <section id="projets">
+    <h2>Projets Phares</h2>
+    <div class="grille trois">
+      {projets.map(p => <Projet p={p} />)}
+    </div>
+    <a class="bouton plus" href="/projets">Voir plus</a>
+  </section>
+  <section id="bureau">
+    <h2>Bureau Actuel</h2>
+    <div class="grille quatre">
+      {membres.map(p => <Personne p={p} />)}
+    </div>
+  </section>
+  <section id="alumni" class="alumni">
+    <h2>Héritage</h2>
+    <p class="intro">Membres d’hier, partenaires, bienfaiteurs : vous avez fait grandir ce club. Ici, vous êtes toujours chez vous.</p>
+    <div class="grille quatre">
+      {alumni.map(p => <Personne p={p} />)}
+    </div>
+  </section>
+</Base>

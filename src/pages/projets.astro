@@ -1,0 +1,7 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Projet from '../components/Projet.astro';
+const projets = (await getCollection('projets')).sort((a,b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base><section><h1>Nos Projets</h1><div class="grille trois">{projets.map(p => <Projet p={p} />)}</div><a class="bouton github" href="https://github.com/" target="_blank" rel="noopener">Voir notre GitHub</a></section></Base>

@@ -1,0 +1,56 @@
+<div id="intro" aria-hidden="true">
+  <div class="scene">
+    <img class="bras" src="/images/logo.png" alt="">
+    <img class="club" src="/images/logo.png" alt="">
+    <img class="bande" src="/images/logo.png" alt="">
+  </div>
+  <p>Apprendre - Créer - Innover</p>
+</div>
+
+<style is:global>
+  #intro { display:none; position:fixed; inset:0; z-index:100; background:#fff; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; }
+  #intro.joue { display:flex; animation:sortie .5s ease 2.6s forwards; }
+  #intro .scene { position:relative; width:min(520px,82vw); aspect-ratio:622/401; }
+  #intro img { position:absolute; inset:0; width:100%; height:100%; }
+  #intro .bras { clip-path:polygon(0 0,46% 0,46% 22.4%,22% 23.8%,22% 42%,100% 46%,100% 100%,0 100%); transform-origin:28% 92%; animation:bras 1s cubic-bezier(.3,1.4,.5,1) both; }
+  #intro .club { clip-path:polygon(46% 0,100% 0,100% 18.5%,46% 22.4%); animation:arrive 1s ease-out 1.05s both; }
+  #intro .bande { clip-path:polygon(22% 23.8%,100% 18%,100% 46%,22% 42%); animation:arrive 1s ease-out 1.05s both; }
+  #intro p { margin:16px 0 0; letter-spacing:.15em; animation:texte .6s ease 1.75s both; }
+  @keyframes bras { from { opacity:0; transform:rotate(-35deg) scale(.8); } }
+ @keyframes arrive { from { opacity:0; } }
+  @keyframes texte { from { opacity:0; transform:translateY(12px); } }
+  @keyframes sortie { to { opacity:0; visibility:hidden; } }
+</style>
+
+<script is:inline>
+(() => {
+  const intro = document.getElementById('intro');
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let vu = false, minuterie;
+  try { vu = sessionStorage.getItem('intro'); } catch {}
+
+  const fermer = () => { clearTimeout(minuterie); intro.classList.remove('joue'); };
+  const jouer = () => {
+    if (calme) return;
+    fermer();
+    void intro.offsetWidth; // relance l'animation depuis le début
+    intro.classList.add('joue');
+    minuterie = setTimeout(fermer, 3100);
+    try { sessionStorage.setItem('intro', '1'); } catch {}
+  };
+
+  if (!vu) jouer();
+  intro.addEventListener('click', fermer); // un clic passe l'animation
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('a.logo, a[href="/#accueil"]')) return;
+    if (location.pathname === '/') {
+      e.preventDefault();
+      scrollTo({ top: 0, behavior: 'instant' });
+      jouer();
+    } else {
+      try { sessionStorage.removeItem('intro'); } catch {}
+    }
+  });
+})();
+</script>
