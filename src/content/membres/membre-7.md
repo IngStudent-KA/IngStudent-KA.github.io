@@ -4,7 +4,7 @@ poste: "Vice responsable organisation"
 ordre: 7
 #photo: "/images/personnes/MarieBaffole.jpg"
 liens:
-  - { titre: "LinkedIn", url: "https://www.linkedin.com/in/bodji-baffolé-marie" }
+  - { titre: "LinkedIn", url: "https://www.linkedin.com/in/bodji-baffolé-marie-15a7b2414?utm_source=share_via&utm_content=profile&utm_medium=member_ios" }
 ---
 Étudiante Technicienne Supérieure en deuxième année à l’Institut National Polytechnique Félix Houphouët-Boigny (INP-HB), au sein de la filière Sciences et Technologies de l’Information et de la Communication (STIC), spécialité Électronique, Informatique et Télécommunications (EIT).
 
